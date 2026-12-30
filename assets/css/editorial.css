@@ -1,0 +1,34 @@
+.story, .catalogue { overflow-wrap: anywhere; }
+.story-article { max-width: 46rem; margin: auto; }
+.story-head { display: grid; gap: 1.75rem; align-items: center; }
+.story-head figure { margin: 0; }
+.story img { width: 100%; height: auto; display: block; }
+.story figcaption { font: italic 0.95rem/1.5 Georgia, serif; margin-top: .55rem; }
+.story h1, .catalogue h1 {
+  font-size: clamp(2.3rem,5vw,4rem);
+  line-height: 1.06;
+  font-weight: normal;
+  letter-spacing: -.025em;
+  margin: 0;
+}
+.rubric { font: bold .76rem Arial,sans-serif; color: #884331; text-transform: uppercase; letter-spacing: .14em; margin: 0 0 .9rem; }
+.standfirst { font: 1.32rem/1.5 Georgia,serif; max-width: 58ch; margin: 1rem 0 0; }
+.story-copy { margin-top: 2rem; border-top: 1px solid var(--sandstone); padding-top: .6rem; font-size: 1.1rem; line-height: 1.75; }
+.story-copy h2 { font-size: 1.75rem; margin-bottom: .5rem; }
+.story-copy blockquote { margin: 2rem 0; border-left: 3px solid var(--brick); padding-left: 1.5rem; font: italic 1.4rem/1.5 Georgia,serif; }
+.sample-nav { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; margin-bottom: 2rem; font-size: .9rem; }
+.sample-nav [aria-current] { color: #884331; font-weight: bold; text-decoration: none; }
+.catalogue-list { display: grid; gap: 2rem; margin: 2.5rem 0; }
+.catalogue-list a { text-decoration: none; border-top: 2px solid var(--brick); padding-top: 1rem; }
+.catalogue-list strong { display: block; font: 1.85rem Georgia,serif; margin: .8rem 0; }
+.catalogue-list a:hover strong { text-decoration: underline; }
+.catalogue-list img { display: block; width: 100%; }
+.catalogue pre { background: #efe9dd; padding: 1rem; white-space: pre-wrap; }
+@media (min-width: 800px) {
+  .story-feature figure { grid-column: 1; }
+  .story-feature figure + div { grid-column: 2; grid-row: 1; }
+  .story-feature .story-head:has(figure) { grid-template-columns: 55% 1fr; }
+  .story-feature h1 { font-size: clamp(2rem,4vw,3.1rem); }
+  .story-feature figure img { aspect-ratio: 3/2; object-fit: cover; }
+  .catalogue-list { grid-template-columns: repeat(3,1fr); }
+}

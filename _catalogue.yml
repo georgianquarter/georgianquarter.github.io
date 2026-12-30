@@ -1,0 +1,5 @@
+# Local use only. Merge with _config.yml when serving.
+collections:
+  samples:
+    output: true
+    permalink: /layouts/:name/

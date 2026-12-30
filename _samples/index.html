@@ -1,0 +1,41 @@
+---
+layout: default
+title: Layout catalogue
+permalink: /layouts/
+---
+<div class="catalogue">
+  <p class="rubric">Local edition · Page design</p>
+  <h1>One street, three layouts</h1>
+  <p class="standfirst">Compare the same short walk along Hope Street in three formats. Open any example to switch between them.</p>
+  <div class="catalogue-list">
+    {% assign types = 'article,feature,hero' | split: ',' %}
+    {% for type in types %}
+      <a href="{{ '/layouts/' | append: type | append: '/' | relative_url }}">
+        <img src="{{ '/assets/images/layout-' | append: type | append: '.svg' | relative_url }}" alt="">
+        <strong>{{ type | capitalize }} →</strong>
+        {% case type %}
+          {% when 'article' %}A narrow reading column for news and longer essays. No photograph needed.
+          {% when 'feature' %}Photograph and introduction side by side, with the story below. The picture stacks above the title on phones.
+          {% when 'hero' %}An uncropped photograph across the page, ideal for a long terrace or skyline.
+        {% endcase %}
+      </a>
+    {% endfor %}
+  </div>
+  <h2>Start a page</h2>
+  <p>Copy this into a new Markdown file at the project root. Choose a unique permalink and change the layout to suit the story. Replace the temporary photograph and caption before publication.</p>
+  <pre><code>---
+layout: feature
+title: Hope Street
+section: Our Quarter
+permalink: /our-quarter/hope-street/
+summary: >
+  Take a closer look at the doorways along Hope Street.
+image: /assets/images/hope-street-preview.png
+image_alt: Red brick terraces with iron railings on Hope Street
+caption: Hope Street, Liverpool (preview photograph)
+---
+
+## At the doorstep
+
+Write your first paragraph here.</code></pre>
+</div>

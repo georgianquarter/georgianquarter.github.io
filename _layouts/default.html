@@ -9,6 +9,10 @@
         content="{{ page.description | default: site.description | escape }}">
 
   <link rel="stylesheet" href="{{ '/assets/css/georgian-quarter.css' | relative_url }}">
+  {% if page.collection == "samples" %}<meta name="robots" content="noindex">{% endif %}
+  {% if page.collection == "samples" or page.layout == "feature" or page.layout == "article" or page.layout == "hero" %}
+    <link rel="stylesheet" href="{{ '/assets/css/editorial.css' | relative_url }}">
+  {% endif %}
 </head>
 
 <body>

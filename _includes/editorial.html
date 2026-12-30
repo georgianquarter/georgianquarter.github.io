@@ -1,0 +1,25 @@
+{% if page.collection == 'samples' %}
+<nav class="sample-nav" aria-label="Compare layouts">
+  <a href="{{ '/layouts/' | relative_url }}">All layouts</a>
+  {% assign styles = 'article,feature,hero' | split: ',' %}
+  {% for style in styles %}
+    <a href="{{ '/layouts/' | append: style | append: '/' | relative_url }}"{% if style == include.style %} aria-current="page"{% endif %}>{{ style | capitalize }}</a>
+  {% endfor %}
+</nav>
+{% endif %}
+<article class="story story-{{ include.style }}">
+  <header class="story-head">
+    {% if page.image and include.style != 'article' %}
+      <figure>
+        <img src="{{ page.image | relative_url | escape }}" alt="{{ page.image_alt | escape }}">
+        {% if page.caption %}<figcaption>{{ page.caption | escape }}</figcaption>{% endif %}
+      </figure>
+    {% endif %}
+    <div>
+      {% if page.section %}<p class="rubric">{{ page.section | escape }}</p>{% endif %}
+      <h1>{{ page.title | escape }}</h1>
+      {% if page.summary %}<p class="standfirst">{{ page.summary | escape }}</p>{% endif %}
+    </div>
+  </header>
+  <div class="story-copy">{{ content }}</div>
+</article>
