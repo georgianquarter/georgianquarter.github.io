@@ -25,9 +25,9 @@ permalink: /home-preview/
     </article>
     <article class="gq-panel">
       <span class="gq-panel-number">02</span>
-      <h2>Community &amp; neighbourhood</h2>
-      <p>Find information about local concerns, neighbourhood improvements and ways to get involved.</p>
-      <span class="gq-link-label">Community information <span aria-hidden="true">→</span></span>
+      <h2>Canning Matters</h2>
+      <p>Explore planning applications, council decisions and the public records behind them.</p>
+      <a class="gq-link-label" href="{{ '/canning-matters/' | relative_url }}">Read Canning Matters <span aria-hidden="true">→</span></a>
     </article>
     <article class="gq-panel">
       <span class="gq-panel-number">03</span>
@@ -36,5 +36,5 @@ permalink: /home-preview/
       <span class="gq-link-label">News &amp; updates <span aria-hidden="true">→</span></span>
     </article>
   </section>
-  <p class="gq-preview-note">Design preview only · Section links will be enabled as their pages are developed.</p>
+  <p class="gq-preview-note">Design preview only · Remaining section links will be enabled as their pages are developed.</p>
 </div>
